@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 | Om jayashri vilas Shelar</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle, #000428, #004e92);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+/* Curtain */
+.curtain {
+    position: fixed;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(180deg, #ff0000, #8b0000);
+    z-index: 10;
+    transition: 2.5s ease;
+}
+.left { left: 0; }
+.right { right: 0; }
+.open-left { left: -55%; }
+.open-right { right: -55%; }
+
+/* Welcome */
+.welcome {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    z-index: 20;
+}
+.welcome h1 {
+    font-size: 3.2em;
+    text-shadow: 0 0 30px gold;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+button {
+    padding: 18px 45px;
+    font-size: 22px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(45deg, gold, orange);
+    cursor: pointer;
+    box-shadow: 0 0 30px gold;
+}
+button:hover {
+    transform: scale(1.15);
+}
+
+/* Countdown */
+.countdown {
+    display: none;
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    font-size: 6em;
+    text-shadow: 0 0 40px cyan;
+}
+
+/* Final Screen */
+.final {
+    display: none;
+    position: absolute;
+    top: 25%;
+    width: 100%;
+}
+.final h2 {
+    font-size: 4.5em;
+    animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 20px #00fff0; }
+    to { text-shadow: 0 0 60px #00fff0; }
+}
+
+.credit {
+    font-size: 20px;
+    margin-top: 20px;
+    color: #ffd700;
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: boom 1s forwards;
+}
+@keyframes boom {
+    to {
+        transform: scale(25);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+
+<div class="welcome" id="welcome">
+    <h1>🔥 Welcome to Om's Programming Line 🔥</h1>
+    <button onclick="startShow()">CLICK HERE</button>
+</div>
+
+<div class="countdown" id="count">5</div>
+
+<div class="final" id="final">
+    <h2>🎆 HAPPY NEW YEAR 2026 🎆</h2>
+    <div class="credit">✨ Made by Om jayashri vilas Shelar ✨</div>
+</div>
+
+<audio id="music" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+
+<script>
+function startShow() {
+    document.querySelector('.left').classList.add('open-left');
+    document.querySelector('.right').classList.add('open-right');
+    document.getElementById('welcome').style.display = 'none';
+
+    setTimeout(startCountdown, 2500);
+}
+
+function startCountdown() {
+    let count = 5;
+    let cd = document.getElementById('count');
+    cd.style.display = 'block';
+
+    let interval = setInterval(() => {
+        cd.innerText = count;
+        count--;
+
+        if (count < 0) {
+            clearInterval(interval);
+            cd.style.display = 'none';
+            showFinal();
+        }
+    }, 1000);
+}
+
+function showFinal() {
+    document.getElementById('final').style.display = 'block';
+    document.getElementById('music').play();
+    fireworks();
+}
+
+function fireworks() {
+    setInterval(() => {
+        let f = document.createElement('div');
+        f.className = 'firework';
+        f.style.left = Math.random() * innerWidth + 'px';
+        f.style.top = Math.random() * innerHeight + 'px';
+        f.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    },150);
+}
+</script>
+
+</body>
+</html>
